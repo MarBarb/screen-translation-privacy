@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #191b1e;
+  --copy: #34383e;
+  --muted: #676c74;
+  --rule: #e1e3e6;
+  --link: #2156a5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151617;
+    --ink: #f6f6f6;
+    --copy: #d6d8da;
+    --muted: #aaafb5;
+    --rule: #373a3f;
+    --link: #9cc3ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+main { max-width: 46rem; margin: auto; padding: 0 24px 48px; }
+header, footer, .nav, .brand { display: flex; align-items: center; gap: 12px; }
+header, footer { justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
+header { padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.brand { font-size: 15px; font-weight: 600; gap: 9px; }
+.brand img { border-radius: 6px; }
+a { color: var(--link); text-underline-offset: 3px; }
+header a, footer a { color: inherit; }
+details { position: relative; margin-inline-start: auto; }
+summary { cursor: pointer; color: var(--copy); padding-block: 5px; }
+details nav {
+  position: absolute; z-index: 1; inset-inline-end: 0; inset-block-start: 100%;
+  width: min(20rem, 100vw - 48px); max-height: 65vh; overflow: auto;
+  background: var(--paper); border: 1px solid var(--rule); padding: 8px;
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+nav a { text-decoration: none; padding: 7px 10px; }
+nav a:hover, nav a:focus { text-decoration: underline; }
+nav a[aria-current] { font-weight: 650; color: var(--link); }
+article { padding-block: 44px; }
+h1, h2 { text-wrap: pretty; line-height: 1.35; margin: 0; }
+h1 { font-size: clamp(1.85rem, 5vw, 2.4rem); font-weight: 680; }
+.updated { font-size: 14px; color: var(--muted); margin: 8px 0 28px; }
+p { margin: 0; color: var(--copy); }
+h2 { font-size: 1.16rem; font-weight: 620; margin: 2em 0 .6em; }
+p + p { margin-top: .85em; }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; color: var(--muted); }
+.nav { flex-wrap: wrap; gap: 8px 18px; }
+@media (max-width: 480px) {
+  main { padding-inline: 20px; }
+  article { padding-block: 30px; }
+  header { padding-block: 14px; gap: 8px; }
+  .brand { font-size: 14px; }
+  .brand img { width: 22px; height: 22px; }
+  .brand { max-width: 60%; }
+}
+@media print {
+  header, footer { display: none; }
+  main { padding: 0; max-width: none; }
+  article { padding: 0; }
+  h2 { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+}
